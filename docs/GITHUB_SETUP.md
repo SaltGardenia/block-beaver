@@ -4,7 +4,7 @@ These settings live on GitHub and cannot be enforced by files in this repository
 
 ## General
 
-1. Set the description to: “Block Beaver: a local architecture workspace for JavaScript, TypeScript, and React repositories.” Add relevant topics such as `developer-tools`, `typescript`, and `architecture`.
+1. Set the description to: “Architectural type safety for JavaScript, TypeScript and React: local maps, typed contracts and architecture audits.” Add relevant topics such as `developer-tools`, `typescript`, and `architecture`.
 2. Keep Issues enabled. Enable Discussions if maintainers can answer usage questions there. Enable “Automatically delete head branches.”
 3. Confirm GitHub detects the [Apache-2.0 license](../LICENSE) once the license commit is pushed.
 4. Inspect every commit and Git blob for credentials, private data, copied third party material, and personal paths. Rotate and remove any discovered secret from history before public release.
@@ -26,6 +26,12 @@ Create a branch ruleset targeting `main`, with no bypass actors. The versioned [
 - Apply rules to administrators as well. Keep the ruleset active and verify it against a test pull request.
 
 The `CODEOWNERS` file names `@sirnax`. Enable code owner review only if the maintainer has a workable backup review arrangement; a sole owner can otherwise block routine fixes.
+
+## Fork contributions and releases
+
+- Run public fork PR checks with ordinary `pull_request`, read-only tokens and no privileged secrets. Review workflow modifications before approving untrusted runs; do not execute unknown PR code on personal machines or privileged runners.
+- Verify the actual repository approval and security settings, and test an independent fork PR using [the launch checklist](SHOW_HN_CHECKLIST.md).
+- Review tag protection for `v*` separately from branch protection, and ensure the tag publisher has only necessary privileges. Separate verification from publication where possible.
 
 ## Release
 

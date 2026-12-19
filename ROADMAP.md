@@ -1,113 +1,77 @@
-# Block Beaver design implementation roadmap
+# Block Beaver roadmap
 
-Source: `docs/tasks/2026-10-01-block-beaver-v0.2-design.md`, agreed 2026-10-01.
-Integration owner: primary Codex. Initial checkout: clean `main` at `8551a99`.
-Implementation branch: `codex/block-beaver-v0.4-design` (merged). Development checkout returns to `main` after the final publication record is integrated.
+Block Beaver is an open-source, local-first toolkit for understanding and checking the architecture of JavaScript, TypeScript and React projects.
 
-## Status
+TypeScript checks the types in our code. We want Block Beaver to make the structure around that code explicit and checkable too: which files belong together, which dependencies are permitted, what a change affects, and whether the implementation still satisfies its architectural contracts. We call this **architectural type safety**.
 
-**0.8.0, fixing what the finished adoption exposed (#47–#56), is published** to npm and GitHub. See [the 0.8.0 plan, evidence and publication record](docs/tasks/2026-10-03-block-beaver-0.8.0-plan.md). 0.7.0 (#36–#44) is recorded in [its plan](docs/tasks/2026-10-02-block-beaver-0.7.0-plan.md).
+This is a development direction, not a claim of complete static analysis or a security boundary. The roadmap is ordered by outcomes rather than promised release dates. Feedback and reproducible examples from other codebases will help determine priorities.
 
-**0.6.0, adopting an existing family system (#26–#33), is published** to npm and GitHub. See [the 0.6.0 plan, evidence and publication record](docs/tasks/2026-10-02-block-beaver-0.6.0-plan.md).
+## What exists today — v0.8.0
 
-**A–C and release readiness are complete at 0.4.0.** Remote Linux/macOS/Windows CI, trusted native Codex execution, package checks and independent release reviews passed. Block Beaver 0.4.0 is published to npm and GitHub. Fresh public-registry installation and complete onboarding checks passed. E remains deferred.
-Detailed current evidence: [final release acceptance](docs/tasks/2026-10-01-block-beaver-release-readiness.md#final-acceptance--complete).
+| Capability | Available now |
+| --- | --- |
+| Understand the code | Local JS, JSX, TS, TSX and related-extension scanner using the TypeScript parser and resolver. File, symbol, import and React relationships have source evidence. Multi-app projects, aliases and workspace links are supported. |
+| Visualise the architecture | Generated HTML/JSON live maps, project and family views, reachability, history, unused and removed blocks, custom skins, and embeddable snapshots. |
+| Define architectural contracts | Optional project-defined typed families, manifests, schemas, ownership, typed links, cross-family checks, generated registries and indexes, scaffolding, and a small runtime kernel. |
+| Check architectural drift | Audit rules for configuration, manifests, family validity, undeclared links, output freshness, coverage and resolution ratchets, exceptions and review receipts. Strict resolution and receipt enforcement are configurable. |
+| Make bounded changes | Plan, propose, check, review, approve and integrate scoped changes with Git worktrees, source hashes and a recorded event ledger. |
+| Integrate with existing tools | Local CLI, managed editor guidance and hooks, staged and CI audits, ESLint support, and install/upgrade/uninstall with dry-run and managed-region protection. |
 
-The owner approved CLI, scan/graph, generated/installed files and exported view/kernel public test seams, plus full local A–C scope. Workers did not delegate, commit, merge or publish. The primary integrated and committed reviewed changes. Only useful independent workers ran within the 16-worker limit.
+[Release v0.8.0](https://github.com/sirnax/block-beaver/releases/tag/v0.8.0) · [npm package](https://www.npmjs.com/package/block-beaver) · [README](README.md) · [Implementation and publication evidence](docs/tasks/2026-10-03-block-beaver-0.8.0-plan.md)
 
-## Completed work
+The 0.8.0 release record reports 619 passing tests at its candidate commit and successful packed-package, live-editor and browser checks. Those are historical release results, not a new test run.
 
-- [x] A: project/app detection, versioned config, TypeScript resolver, graph2 ownership/reachability/health, cross-app evidence and filters.
-- [x] A: deterministic embedding module, pure nonce/header helper, strict-CSP watch server and portable generated/live views.
-- [x] B: reusable compliance foundation, exact local package pins, managed native skills/hooks, host hooks/CI/ignores, versioned migrations.
-- [x] B: install/upgrade/uninstall preservation, dry-run plans, hook context, structural/ratchet/receipt audit and reviewed integration.
-- [x] B: authenticated normal/bypass/failed/drift release rubric for both editor CLIs, with stable source fingerprints.
-- [x] C: dependency-free kernel with types/default validation/runtime restrictions, frozen registries, composition and size/tree-shaking checks.
-- [x] C: child-isolated TS/fallback loader, real globs, exact-source cache, named validation failures, typed links/boundaries and unclaimed discovery.
-- [x] C: deterministic registry/index/custom outputs, read-only drift checking, history/replay/import and safe multi-file kit creation.
-- [x] C: shared isometric floors, skins/history/source evidence, opt-in lint/downward baseline and domain guard.
-- [x] C: remove the legacy domain adapter and verify unchanged-manifest adoption with equivalent registry semantics.
-- [x] Update workflow template, installed guidance, README, plans/contracts, design status and verification record.
-- [x] Final independent reviews and full local runtime/browser/package/editor verification.
+## Next: make v0.8 usable by someone who has never seen it
 
-## Agent assignments
+**Outcome:** a developer can get from a fresh checkout to a useful map and a failing/passing architecture check without needing to ask the maintainer how the system works.
 
-| Owner/profile | Purpose and owned boundary | Final evidence |
-| --- | --- | --- |
-| project_model / Sol medium | Model/resolver and migrations | Detection, aliases, conditional exports, assets and migration goldens |
-| scanner / Sol medium | Scanner/plugin and audit/receipt integration | Typed/staged snapshot, drift, malformed-registry and ratchet regressions |
-| console / Sol medium | Live app areas/evidence and bounded rendering | Actual browser navigation and20,000-file expansion |
-| view / Sol medium | Generated/shared map, managed instruction foundation | Actual strict-CSP skins/history/evidence and repeated listener checks |
-| installer / Sol medium | Install/upgrade/uninstall orchestration | Frozen0.1.1 upgrades, owner preservation, invalid-family no-mutation |
-| package_managers / Sol medium | Manager plans and actual tarball smoke | Windows shim plans, npm/pnpm/Yarn/Bun invocation, installed exports |
-| hook_context / Sol medium | Cached hook context and kit CLI errors | Typed association without coverage; actual partial-write/input tests |
-| kernel / Sol medium | Pure runtime/types/budget | Minimum runtime/types/defaults and actual tree shaking |
-| family_loader / Sol xhigh | TS hooks/cache isolation; escalated for complexity | Minimum22/24 matrix, review regressions and real tsx proof |
-| family_graph / Sol medium | Typed links, ownership, discovery and history | Content-stable clone fingerprints, discovery and invalid history |
-| family_kit / Sol medium | Safe scaffold/JSON kit | Real creation/dry-run parity and final view freshness |
-| family_lint / Sol medium | Opt-in lint and domain guard | Real ESLint 9.39.5 CLI and public rule tests |
-| families_plan / Luna medium | Plans and documentation | Current API/contracts and mirrored workflow docs |
-| Sonnet 5.5 high CLI | Host setup, harness, generation/history | Isolated implementation worktrees; canonical model verified |
-| Opus 5.5 medium CLI | Architecture and kernel/loader independent review | Canonical model verified; material findings fixed |
-| GPT independent reviewers | Review Sonnet host/generation; initial spec/standards | Public regressions and review fixes integrated |
-| gate_review / Sol medium | Actual editor release gate/instrumentation |8/8 cases,96/96 checks, same start/end source hash |
-| primary | Shared CLI/adapter/package/docs and final integration | Local commits and final evidence below |
+- [ ] Publish a small, standalone example repository or fixture with a React UI, service, shared code and optional typed families. Demonstrate a real violation and its fix; use no private application source.
+- [ ] Provide a short visual demo and a five-minute tutorial covering scan, install preview, map, audit and uninstall. Make clear which commands write project files.
+- [ ] Add progressive onboarding: start with observation, then opt into contracts and CI enforcement. Explain coverage, resolver limitations, receipt modes and existing editor behaviour.
+- [ ] Try the published package on at least three structurally different public JS/TS projects, including a monorepo. Record false positives, setup friction, scan timings and reproducible defects.
+- [ ] Confirm a first-time external contribution can pass required checks and be reviewed without granting write access.
+- [ ] Address small adoption bugs and review pending dependency updates. Complete the [launch checklist](docs/SHOW_HN_CHECKLIST.md).
 
-## Original A–C local verification (historical)
+## Following: architecture rules as a first-class developer experience
 
-- **310 tests passed,0 failed,0 skipped on each Node 22.18.0,24.21.0,26.10.0**, including syntax and kernel budget.
-- **8/8 editor scenarios,96/96 checks passed** against frozen source SHA256
-  `066f9b6e694eeaabefd7ebb5d8793fc0472fbf2f64fa78ed1b98807ef532ad5b`.
-- Generated/live browser checks passed with 0 errors/warnings; actual pipeline skin/token and listener-disposal regressions added.
-- Real named-manifest/custom-generator adoption passed and a differently named clone produced fresh embedded modules.
-- Kernel 4,504/6,144gzip bytes; actual esbuild tree shaking and declaration inference passed.
-- Real tsx 4.23.15 CommonJS fallback passed on22/24 after adding the kernel's default package export; permanent require regression added.
-- Real ESLint 9.39.5 allowed/violation/directive checks passed without adding a production dependency.
-- Final 66-file tarball smoke passed. SHA1: `f806d8a3a548eb682c9701aa1dc51a892536592a`.
-- Synthetic1,300-file scanner:~170ms multi-app,~73ms repeat,~116ms single; not a measurement of an external adopted project.
+**Outcome:** architecture constraints are as routine to check as type errors or lint findings.
 
-## Useful decisions and review fixes
+- [ ] Define a concise, versioned policy interface for observed dependencies across blocks, modules, layers and apps. Start with forbidden/allowed edges, dependency direction, circular dependency detection and package public-entry boundaries.
+- [ ] Build on existing typed families, `checkAll`, config-level checks and the audit engine; extend the core instead of building a second rule system. Provide opt-in presets, not mandatory project layouts.
+- [ ] Add stable rule identifiers, severity, source evidence, remediation and documented exceptions with rationale and expiry. Preserve existing baseline semantics and prevent accidental weakening of policy in a change.
+- [ ] Differentiate evidenced relationships from unresolved, inferred and runtime-only ones; show what a passing audit actually covers.
+- [ ] Provide a focused test fixture for every new rule, both allowed and prohibited examples; preserve existing graph and generated outputs where new features are not configured.
 
-- Registered view modules live in committed `.blocks/view-exports.json` and are excluded from source self-scanning. Generation/audit checks include them.
-- Read-only console/inspect/search do not write target config; first CLI scan persists detection/provenance.
-- Typed implementation boundaries are resolved module+explicitfiles; manifests/contracts/generators carry metadata without adding implementation coverage.
-- Custom generation cache includes exposed semantic context and exact inputs/code/output hashes; check/audit do not write output or cache.
-- JSON index remains a bare array. Configured JSON output replacement is intentional; reserved/managed paths are protected, including case aliases.
-- Final generation refreshes maps after source/history writes. Kit dry-run uses a disposable snapshot and matches real output lists/bytes.
-- Project identity comes from checked-in package metadata, with a stable fallback; history errors and malformed export registries produce located diagnostics.
-- Independent reviews fixed NodeNext mode, malformed config, managed-section hashes, CI regeneration, loader races/retries/resolution/IPC, invalid defaults, mapStyle wiring, listener accumulation, unclaimed discovery and CLI error contracts.
-- Claude authenticated outside the sandbox; canonical Sonnet/Opus models verified. No credential or machine-cache ownership changes were made.
+## Then: understand changes before integration
 
-## Release readiness follow-up — complete
+**Outcome:** a developer or coding agent can see the direct and transitive effects of a proposed change, before it reaches the main branch.
 
-- [x] Remote candidate CI and security checks on `e1b1529`.
-- [x] Trusted native Codex execution and verified actual model.
-- [x] Independent Claude release review and all material fixes.
-- [x] Final package checks, evidence and release handoff.
+- [ ] Compute graph and contract differences against a Git base and distinguish new, removed and changed edges.
+- [ ] Display direct dependants, transitive dependants, cross-family and cross-app impacts, and the evidence behind each result. Distinguish possible impact from proof of broken behaviour.
+- [ ] Produce structured, machine-readable diagnostics and a concise CI summary. Explore editor diagnostics and pull-request annotations without giving contributors privileged CI tokens.
+- [ ] Offer a bounded change preview that links proposed files, affected contracts and relevant verification commands. Require human approval and do not imply test selection proves correctness.
+- [ ] Improve incremental scanning, large-repository performance and deterministic cache invalidation with published, reproducible benchmark fixtures.
 
-Final runtime fingerprint: `8a837833abf4b6c34ef9c10ae4e92488fb9872268d7cf50ab5d9845863b01866`. Eight live-editor cases passed 108 checks. Linux minimum/26 and local Node 26 passed 320 tests; Windows passed 318 with one POSIX-only skip and no failures. All platform jobs, actual bundler checks, CodeQL, secret scan and dependency audit are green. Main protection includes the minimum Node context.
+## Longer term: architecture tooling for larger teams
 
-Final 67-file tarball SHA1: `1044cc8a19fd727a34c29525cbb5d88d438ca4e1`; actual installation, exported types/runtime, generation, upgrades, uninstall and normal/offline publication dry runs passed. See [final acceptance](docs/tasks/2026-10-01-block-beaver-release-readiness.md#final-acceptance--complete) for CI links, artifact integrity and evidence details.
+**Outcome:** architectural contracts remain useful across project sizes, editors and potentially languages.
 
-Completed readiness workers: Sol medium CI portability, Codex trust and package smoke; Luna medium release documentation; Sol xhigh reviewed receipt integrity (escalated for cross-platform byte/mode attestation). Claude Sonnet 5.5 high and Opus 5.5 medium independently reviewed GPT changes. Primary integrated Windows native-path/module-identity fixes and final evidence. No workers remain active.
+- [ ] Stabilise the graph, policy and plugin interfaces; publish compatibility and migration guidance ahead of a 1.0 release.
+- [ ] Explore richer resolution for dynamic imports, framework conventions, re-exports and non-JS assets; document confidence and unsupported cases.
+- [ ] Design a trust-aware static inspection mode for unfamiliar repositories that never executes project-provided contracts, loaders, generators, adapters or verification commands. Assess isolation options separately for executable checks.
+- [ ] Evaluate additional language adapters only after the existing graph semantics and plugin contract are stable.
+- [ ] Explore editor and agent integrations on the same local graph and audit API. Keep core checks usable without an AI service, cloud account or network dependency after installation.
 
-Publication was subsequently authorized and completed as recorded below. Teacake adoption remains the next separate step. Follow [RELEASING](docs/RELEASING.md) for the concrete publication procedure. E stays deferred. Original browser/adoption evidence above remains the A–C snapshot; it is not presented as a new release-readiness browser run.
+## Design principles
 
-## Publication — complete
+- Observe first; opt into enforcement at the project's own pace.
+- Evidence for every reported relationship; no pretending that static analysis observes all runtime behaviour.
+- Domain-neutral contracts, compatible migration paths, deterministic generated output and local ownership.
+- Human-reviewed changes with explicit scope and CI validation. Worktrees are not security sandboxes.
+- Keep the install reversible and preserve user-owned configuration.
 
-- [x] Confirm npm/GitHub authentication and final published-install wording.
-- [x] Repack/dry-run final documentation artifact and independently verify exact tarball installation.
-- [x] Create protected-main release PR #13.
-- [x] Fix exact provider detection, legacy hook read race and ESLint cache consistency; independently classify findings.
-- [x] Apply explicitly approved rescan dispositions for alerts18/19/20.
-- [x] Refresh final source platform checks, eight live-editor cases and package evidence at `5423ddc`.
-- [x] Merge protected main at `ffa9eef` after all PR checks passed.
-- [x] Publish npm 0.4.0 and verify public version integrity.
-- [x] Complete fresh standard registry installation/onboarding after index propagation.
-- [x] Push immutable release tag and verify public [GitHub release](https://github.com/sirnax/block-beaver/releases/tag/v0.4.0).
+## Contribute
 
-The earlier readiness result covered successful CodeQL analysis; PR creation exposed its separate findings check. Publishing is held until those findings are resolved. Current owners: Sol medium provider/hook fixes, Sol xhigh ESLint cache and filesystem investigation, Claude Opus medium independent classification/review; primary integration/publication.
+Start with [good first issues](https://github.com/sirnax/block-beaver/labels/good%20first%20issue), [help wanted issues](https://github.com/sirnax/block-beaver/labels/help%20wanted), or [Discussions](https://github.com/sirnax/block-beaver/discussions). Small public reproductions and feedback from real projects are as useful as new features. Please discuss larger API or policy changes before implementing them.
 
-Published: [npm block-beaver 0.4.0](https://www.npmjs.com/package/block-beaver/v/0.4.0) and [GitHub v0.4.0](https://github.com/sirnax/block-beaver/releases/tag/v0.4.0). Release commit `ffa9eef`; final artifact SHA1 `7f5d25b3806158a40044c604bd79f4b149a86877`. Public registry `latest` is 0.4.0 and exact integrity matches. Normal registry installation (no URL substitution or dependency normalization), all exports/types, custom generation, reviewed Claude/Codex onboarding, repeat/upgrade/uninstall and owner preservation passed. Teacake was not modified. All workers finished. Future test maintenance: make disposable Git-fixture cleanup resilient to transient ENOTEMPTY; the unchanged exact failed main job passed on rerun.
-
-Workspace cleanup preserves the older `codex/block-compliance` worktree and backup branch because they retain separate history. Completed implementation/design branches and Finder metadata are removed; installed development dependencies remain available.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). The previous implementation roadmap and release evidence remain in [ROADMAP-HISTORY.md](ROADMAP-HISTORY.md).

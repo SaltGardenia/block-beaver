@@ -244,6 +244,22 @@ footer a {
   font-weight:700;
   color:#3d7088
 }
+@media (min-width:781px) and (max-width:1040px) {
+  .masthead {
+    display:flex;
+    flex-direction:column
+  }
+  .masthead img {
+    height:300px;
+    object-fit:cover;
+    object-position:75% center
+  }
+  .hero-copy {
+    position:static;
+    width:100%;
+    padding:32px
+  }
+}
 @media(max-width:780px) {
   .wrap {
     width:min(100% - 30px,1280px)

@@ -16,3 +16,6 @@
 ## Review notes
 
 <!-- Include compatibility, security, data, and documentation effects when relevant. -->
+
+- [ ] I have reviewed the changes for unintended file access, secrets/private data, executable inputs and dependency/workflow changes, where applicable.
+- [ ] I have the right to contribute the code and assets, and understand the changes submitted.

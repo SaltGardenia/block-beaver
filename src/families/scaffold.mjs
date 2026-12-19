@@ -112,6 +112,7 @@ async function missingParentDirectories(root, files) {
   const base = await realpath(root);
   const missing = new Set();
   for (const file of files) {
+    if (unsafePath(file.path)) throw new KitError('output-unsafe', `Unsafe scaffold path '${file.path}'`);
     const parts = file.path.split('/').slice(0, -1);
     for (let index = 1; index <= parts.length; index++) {
       const relative = parts.slice(0, index).join('/');

@@ -13,27 +13,39 @@
   <a href="https://github.com/sirnax/block-beaver/issues"><img alt="Report an issue" src="https://img.shields.io/badge/issues-report%20a%20bug-d1985b"></a>
 </p>
 
-Block Beaver makes the shape of a codebase visible. Scan a JavaScript, TypeScript, or React repository, follow each observed relationship to its source line, and turn a candidate feature into a reviewed block proposal. It runs locally and keeps code changes inside bounded Git worktrees.
+**Architectural type safety for JavaScript, TypeScript and React projects.**
 
-**[Project page](https://sirnax.github.io/block-beaver/)** · **[Get started](#quick-start)** · **[How it works](#how-it-works)** · **[Working in blocks](docs/BLOCK_WORKFLOW.md)** · **[CLI and workflow](#propose-a-block)** · **[Plan](docs/tasks/block-studio.md)** · **[Contribute](CONTRIBUTING.md)**
+TypeScript checks whether the types in your code agree. Block Beaver helps you check the structure around that code: what depends on what, which files belong to a feature, and whether changes respect the contracts you have defined.
 
-> **This is an early release.** The graph is an aid to review, not a complete static analysis. Block Beaver is [Apache-2.0 licensed](LICENSE).
+It is an open-source, local-first toolkit. You can start by mapping a repository, then introduce typed block families, architectural audits and reviewed change boundaries as your project needs them. It works with ordinary development and AI coding tools.
+
+**[Project page](https://sirnax.github.io/block-beaver/)** · **[Get started](#quick-start)** · **[Roadmap](ROADMAP.md)** · **[Contribute](CONTRIBUTING.md)** · **[Discuss](https://github.com/sirnax/block-beaver/discussions)**
+
+> **Current release: [0.8.0](https://github.com/sirnax/block-beaver/releases/tag/v0.8.0).** Architecture contracts and audits are already available. The longer-term goal is a broader, evidence-backed architecture checker. The scanner cannot observe every runtime relationship; Block Beaver does not replace TypeScript, tests, security tooling or code review.
 
 ## Supported environments
 
 The CLI and local browser console run with **Node.js 22.18+, 24, or 26**. Family contract loading uses Node's built-in TypeScript stripping and `module.registerHooks`, so it requires Node 22.18+ (or a compatible newer release). A repository can configure its own TypeScript loader package with `.blocks/config.json`'s `loader` field. CI checks Linux on Node 22.18.0, 22, 24, and 26 and macOS and Windows on Node 24. The scanner reads JavaScript, JSX, TypeScript, and TSX, including MJS, CJS, MTS, and CTS files. Git is needed for roadmap checks and worktrees. Install the published CLI with `npm install --save-dev --save-exact block-beaver@0.8.0`. Source contributors can use `npm ci` and `npm link` from this checkout.
 
-## Why use it?
+## What it does today
 
-| See the code | Draw a boundary | Keep the record |
-| --- | --- | --- |
-| Files, functions, components, hooks, and their evidenced connections appear in one graph. | Propose a cohesive feature with a declared file scope, dependencies, and verification commands. | Checks run in an isolated worktree; reviews, decisions, and failures stay in an ordered roadmap ledger. |
+| Understand | Define | Check | Change |
+| --- | --- | --- | --- |
+| Explore a live architecture graph with links to the source. | Define typed families, ownership, dependencies and generated registries. | Audit contract validity, undeclared links, generated output drift and coverage in Git hooks or CI. | Scope, verify and review changes in isolated Git worktrees with recorded decisions. |
 
-The visual console explores and previews. The CLI and optional authenticated worker handle roadmap operations. Optional typed families let a repository define its own manifest contracts and generated outputs. Block Beaver ships no domain families.
+Typed families are optional and project-defined. The visual console explores and previews; the CLI and optional authenticated worker handle roadmap operations. Block Beaver ships no domain families.
 
 ## Quick start
 
-Requires **Node.js 22.18+**. From your project repository, inspect and install the managed integration:
+Requires **Node.js 22.18+** and Git for reviewed changes. In a trusted repository or disposable clone, first try the scanner:
+
+```sh
+npx block-beaver@0.8.0 scan --root .
+```
+
+The first scan may write detected app configuration to `.blocks/config.json`. It does not edit application source. Project-defined contracts and loaders can execute code, so use a repository you trust.
+
+To inspect and install the managed integration, run:
 
 ```sh
 npx block-beaver@0.8.0 install --agents claude,codex --dry-run
@@ -51,12 +63,6 @@ npm start
 ```
 
 Open **http://127.0.0.1:4173**, enter an absolute path to a project, and select **Scan project**. The console binds to localhost and offers read and preview operations. Set `BLOCK_BEAVER_REPO=/path/to/project` to prefill the path.
-
-For a terminal first look:
-
-```sh
-npx block-beaver@0.8.0 scan --root /path/to/project
-```
 
 ## Use it with your AI editor
 
@@ -369,6 +375,6 @@ The focused tests cover source evidence, React rendering links, candidate bounda
 
 ## Contribute and get help
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Use the issue templates for bugs and feature ideas. For a security issue, follow [SECURITY.md](SECURITY.md) and avoid public issues. [SUPPORT.md](SUPPORT.md) explains where to ask usage questions. Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Use the issue templates for bugs and feature ideas. For a security issue, follow [SECURITY.md](SECURITY.md) and avoid public issues. [SUPPORT.md](SUPPORT.md) explains where to ask usage questions. Changes are recorded in [CHANGELOG.md](CHANGELOG.md). See the [public roadmap](ROADMAP.md) for the architecture-checking direction and [good first issues](https://github.com/sirnax/block-beaver/labels/good%20first%20issue) for small ways to help.
 
 The [project page](https://sirnax.github.io/block-beaver/) shows the visual concept and quick start. [Release notes](CHANGELOG.md) and the [release process](docs/RELEASING.md) describe each version.
